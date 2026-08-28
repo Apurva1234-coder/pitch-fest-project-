@@ -1,0 +1,19 @@
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"
+
+[context.production.environment]
+  VITE_DEMO_BROWSER_STORAGE = "true"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
